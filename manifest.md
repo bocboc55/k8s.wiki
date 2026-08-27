@@ -1,4 +1,4 @@
-# manifest
+# Manifest
 
 Kubernetesの構成を定義するファイル。
 
@@ -10,6 +10,7 @@ YAML形式で記述し、PodやDeployment、ServiceなどのKubernetesリソー�
 
 各リソースで利用できるフィールドや記述方法はKubernetes公式リファレンスを参照。
 
+様々なリソースがあるが、実際に使用するのはdeploymentとserviceくらい？
 
 例えば、下記の場合、Deploymentリソースを作成することを意味している。
 
@@ -50,7 +51,9 @@ name: sample-deployment
 | metadata | メタ情報 | - |
 | matadata.name | リソース名 | api-deployment |
 
-### pod
+### Pod
+podの設定。
+実際はmanifestはほとんど書かない。
 | フィールド | 説明 |
 |---|---|
 | containers | コンテナ一覧 |
@@ -63,3 +66,32 @@ name: sample-deployment
 | containers.resources | CPU・メモリ設定 |
 | restartPolicy | 再起動ポリシー |
 | volumes | ボリューム定義 |
+
+### ReplicaSet
+維持するpodの数を指定する。
+manifestで管理することはほとんどない。
+
+### Service
+4つのタイプがある。
+| タイプ | 説明 | 外部からのアクセス |
+|---|---|---|
+| ClusterIP | デフォルトのサービスタイプ | k8s内部ネットワークでのみアクセス可能 |
+| NodePort | cluster内共通で一つのポート(30000-32767)を各nodeに割り当てる<br>（各nodeに同じポートが割り当てられる）| 可能 |
+| LoadBalancer | cloudProviderのロードバランサーをプロビジョニングする | 可能　|
+| ExternalName | サービス名を指定された外部ドメイン名に解決するDNSエイリアス<br>外部エンドポイントのIPアドレスに解決されるため、ClusterIPやポートは設定しない | - |
+
+### Ingress
+ServiceへHTTPやHTTPSで通信できるルートを公開する。
+
+トラフィックをServiceに渡すルーティングルールを管理する。
+
+外部からのリクエストをルーティングルールに従ってServiceに流す。
+
+### deployment
+ReplicaSetの管理
+
+Deploymentの定義に応じて新しいReplicaSetを作成、変更する。
+
+管理対象のReplicaSetのreplica数を自動で調整する。
+
+これを設定することで、システムダウンさせることなくコンテナイメージを入れえることが可能になる。（ローリングアップデート）
