@@ -33,8 +33,6 @@ name: sample-deployment
 - metadata
 オブジェクトを一意に特定するための情報
   - name
-  - UID
-  Kubernetesが生成する文字列
   - namespace
   複数のユーザーの間でクラスターリソースを分割する方法。
 - spec
